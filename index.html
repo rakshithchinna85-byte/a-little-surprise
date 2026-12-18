@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050914">
+<meta property="og:title" content="A little surprise is waiting for you">
+<meta property="og:description" content="A mysterious transmission. Open when you have a moment.">
+<title>A Little Surprise</title>
+<style>
+:root{color-scheme:dark;--cyan:#69eaff;--pink:#ff83c8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#10233a 0%,#070d19 45%,#02040a 100%);color:#eafaff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
+main{width:min(92vw,520px);min-height:650px;padding:30px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.orbit{width:190px;height:190px;border:1px solid #39cde866;border-radius:50%;display:grid;place-items:center;position:relative;margin:18px auto 34px;box-shadow:0 0 35px #00cfff22,inset 0 0 35px #00cfff12}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:12px;border:1px dashed #66eaff77;border-radius:50%;animation:spin 16s linear infinite}
+.orbit:after{inset:-9px;border-color:#ff83c855;transform:rotateX(68deg);animation-duration:10s}
+.core{font-size:64px;color:var(--cyan);text-shadow:0 0 16px #4deaff,0 0 40px #00bfff;animation:pulse 2.2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.13);filter:brightness(1.5)}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{letter-spacing:.28em;font-size:11px;color:var(--cyan);text-transform:uppercase}
+h1{font-size:clamp(25px,7vw,38px);letter-spacing:.06em;margin:16px 0;color:#eafaff}
+p{color:#b7c9d8;line-height:1.65;font-size:16px;max-width:390px;min-height:52px}
+button{border:1px solid #66eaff99;border-radius:999px;background:linear-gradient(110deg,#0b3045,#101a32);color:#eafaff;padding:14px 25px;font-size:15px;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 22px #00cfff22;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 0 28px #00cfff55}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+.hidden{display:none!important}
+.stage{animation:fade .8s ease both}
+.heart{font-size:100px;line-height:1.3;filter:drop-shadow(0 0 22px #ff5bb8);animation:pulse 1.6s infinite}
+.final h1{color:#ff9bd5;text-shadow:0 0 20px #ff4eb5aa}
+.final .signature{font-size:18px;color:#eafaff;margin-top:25px}
+.progress{position:absolute;bottom:18px;left:0;right:0;color:#62788e;font-size:11px;letter-spacing:.18em}
+.scan{height:2px;width:180px;background:#16364b;margin:20px auto;overflow:hidden}
+.scan:after{content:"";display:block;height:100%;width:45%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:scan 1.6s ease-in-out infinite}
+@keyframes scan{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
+@media(max-height:700px){main{min-height:580px;padding:15px}.orbit{width:145px;height:145px;margin:12px auto 22px}.core{font-size:50px}}
+</style>
+</head>
+<body>
+<main>
+  <section id="s1" class="stage">
+    <div class="eyebrow">Incoming transmission · 01</div>
+    <div class="orbit"><div class="core">◉</div></div>
+    <h1>UNKNOWN TRANSMISSION</h1>
+    <p>A little mystery has arrived. There is someone special on the other side of this message.</p>
+    <button onclick="next(2)">OPEN TRANSMISSION</button>
+  </section>
+
+  <section id="s2" class="stage hidden">
+    <div class="eyebrow">J.A.R.V.I.S. · Scanning</div>
+    <div class="orbit"><div class="core">⌁</div></div>
+    <h1>IDENTIFYING RECIPIENT</h1>
+    <p id="scanText">Checking the stars...</p>
+    <div class="scan"></div>
+    <button onclick="next(3)">CONTINUE</button>
+  </section>
+
+  <section id="s3" class="stage hidden">
+    <div class="eyebrow">Match confirmed</div>
+    <div class="orbit"><div class="core">♡</div></div>
+    <h1>ONE PERSON. ONE BIG SURPRISE.</h1>
+    <p>This message was made for someone who makes ordinary days feel special.</p>
+    <button onclick="next(4)">UNLOCK YOUR SURPRISE</button>
+  </section>
+
+  <section id="s4" class="stage hidden final">
+    <div class="eyebrow">Transmission decoded</div>
+    <div class="heart">❤️</div>
+    <h1>SURPRISE, PONDATI!</h1>
+    <h1>I LOVE YOU DI PONDATI ❤️</h1>
+    <div class="signature">Forever yours,<br><strong>Rakshith ❤️</strong></div>
+  </section>
+  <div class="progress" id="progress">TRANSMISSION 1 / 4</div>
+</main>
+<script>
+function next(n){
+  document.querySelectorAll('main section').forEach(el=>el.classList.add('hidden'));
+  document.getElementById('s'+n).classList.remove('hidden');
+  document.getElementById('progress').textContent = n===4 ? 'TRANSMISSION COMPLETE' : `TRANSMISSION ${n} / 4`;
+  if(n===2){
+    const t=document.getElementById('scanText');
+    t.textContent='Searching for the most special person...';
+    setTimeout(()=>{if(!document.getElementById('s2').classList.contains('hidden'))t.textContent='Identity match confirmed. A surprise is ready.'},1800);
+  }
+}
+</script>
+</body>
+</html>
